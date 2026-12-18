@@ -1,0 +1,32 @@
+{
+  "id": "46208b4e-34ff-45d7-b5bb-e881f98623bc",
+  "name": "Resilient AL Import Service",
+  "publisher": "Andy Kurniadi Pub",
+  "version": "1.0.0.0",
+  "brief": "",
+  "description": "",
+  "privacyStatement": "",
+  "EULA": "",
+  "help": "",
+  "url": "",
+  "logo": "",
+  "dependencies": [],
+  "screenshots": [],
+  "platform": "29.0.59471.0",
+  "application": "29.2.59433.59544",
+  "idRanges": [
+    {
+      "from": 70700,
+      "to": 70799
+    }
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "runtime": "18.0",
+  "features": [
+    "NoImplicitWith"
+  ]
+}
