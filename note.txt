@@ -1,0 +1,50 @@
+
+## Common Business Central format and integration buffer tables
+
+This is a practical list of commonly used buffers, not an exhaustive inventory
+of every buffer-named table in every Business Central module.
+
+- CSV Buffer: Holds delimited text as rows and columns; useful for reading CSV files.
+- XML Buffer: Holds parsed XML nodes and their hierarchy.
+- JSON Buffer: Holds parsed JSON tokens, values, and paths.
+- Excel Buffer: Holds worksheet cells for reading or generating Excel workbooks.
+- Name/Value Buffer: Stores generic name/value pairs, including longer values.
+- Data Exch.: Stores an imported or exported data-exchange file and its definition details.
+- Data Exch. Field: Stores parsed field values for a data-exchange file.
+
+The Data Exch. tables are part of a configurable import/export framework.
+Related definition and mapping tables configure that framework rather than
+serve as general-purpose buffers. A buffer table is session-only scratch
+storage when used as a temporary record.
+
+## Codeunit design pattern: public facade and internal implementation
+
+- `Item Review Import` is the public facade. Its `ImportItemReviews` procedure
+  defines the caller-facing entry point and forwards the request to the
+  implementation codeunit.
+- `Item Review Import Impl.` contains the import behavior: it loads the CSV
+  buffer, validates the header and rows, updates eligible items, records each
+  result, and returns the batch ID.
+- The facade uses `Access = Public`, while the implementation uses
+  `Access = Internal`. Callers depend on the public interface without needing
+  to know the internal parsing and processing details.
+- The Item List action calls the public facade. This separation keeps the
+  caller-facing contract stable if the implementation changes. The facade is
+  currently a thin pass-through, but still establishes that boundary.
+
+## TryFunction
+
+The `[TryFunction]` attribute lets a procedure catch errors when the caller
+uses its Boolean result: `true` means it completed without an error, and `false`
+means an error occurred. Use `GetLastErrorText()` to inspect the error.
+
+It is useful for operations that can fail and where the caller can handle the
+failure, such as validating an import row before processing the next one.
+
+Limitations:
+- If the caller ignores the Boolean result, errors propagate normally.
+- Database changes made inside a try function are not automatically rolled
+  back when it fails. Avoid database writes inside try functions; on-premises
+  servers also prevent them by default.
+- A try function cannot declare its own return value.
+
