@@ -4,6 +4,8 @@ A Business Central AL extension that imports item review priorities and dates
 from a CSV file. It updates existing items and records the outcome of each
 processed row.
 
+Microsoft Learn: [Exercise: Complete a resilient AL import service](https://learn.microsoft.com/en-gb/training/modules/extend-using-application-language/exercise).
+
 ## Requirements
 
 - Visual Studio Code with the AL Language extension.
